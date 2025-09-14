@@ -1,0 +1,85 @@
+def menu():
+    print("======= MENU =======")
+    print("1- Cadastrar cliente")
+    print("2- Consultar saldo")
+    print("3- Depositar")
+    print("4- Sacar")
+    print("5- Sair")
+
+    opcao = input("Digite a opção desejada: ")
+    return opcao
+
+
+def cadastrar(clientes):
+    nome = input("Digite o nome do cliente: ").strip().lower()
+    saldo = float(input("Digite o saldo inicial: "))
+    clientes[nome] = {"saldo": saldo}
+    print(f"Cliente {nome.capitalize()} cadastrado com sucesso!")
+
+
+def consultar(clientes):
+    nome = input("Digite o nome do cliente que deseja consultar o saldo: ").strip().lower()
+
+    if nome in clientes:
+        saldo = clientes[nome]['saldo']
+        print(f"Cliente: {nome.capitalize()}")
+        print(f"Saldo: R${saldo:.2f}")
+    else:
+        print("Cliente não encontrado!")
+
+
+def depositar(clientes):
+    nome = input("Digite o nome do cliente: ").strip().lower()
+    if nome in clientes:
+        try:
+            valor = float(input("Digite o valor que deseja depositar: "))
+            if valor > 0:
+                clientes[nome]["saldo"] += valor
+                print("Depósito realizado com sucesso!")
+            else:
+                print("O valor do depósito deve ser positivo!")
+        except ValueError:
+            print("Erro: Digite um número válido.")
+    else:
+        print("Cliente não encontrado.")
+
+
+def sacar(clientes):
+    nome = input("Digite o nome do cliente: ").strip().lower()
+    if nome in clientes:
+        try:
+            valor = float(input("Digite o valor que deseja sacar: "))
+            if valor > 0 and valor <= clientes[nome]["saldo"]:
+                clientes[nome]["saldo"] -= valor
+                print("Saque realizado com sucesso!")
+            else:
+                print("Saldo insuficiente ou valor inválido.")
+        except ValueError:
+            print("Erro: Digite um número válido.")
+    else:
+        print("Cliente não encontrado.")
+
+
+clientes = {}
+
+while True:
+    opcao = menu()
+
+    if opcao == "1":
+        cadastrar(clientes)
+
+    elif opcao == "2":
+        consultar(clientes)
+
+    elif opcao == "3":
+        depositar(clientes)
+
+    elif opcao == "4":
+        sacar(clientes)
+
+    elif opcao == "5":
+        print("Saindo do sistema...")
+        break
+
+    else:
+        print("Digite uma opção válida!")
